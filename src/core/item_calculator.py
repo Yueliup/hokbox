@@ -551,11 +551,11 @@ def calculate_build_stats(equip_names, equip_map_raw, hero_base_stats=None, arca
         tot_hp = b_hp + (bonus_hp_all if has_arc else totals["hp"])
         tot_atk = b_atk + totals["atk"] + arc_atk_i
         tot_ap = panel_ap if has_arc else final_ap
-        # 双抗免伤公式: 抗性 / (抗性 + 602)
+        # 双抗免伤公式: 抗性 / (抗性 + 600)
         tot_pdef = b_pdef + equip_pdef + arc_pdef_i
         tot_mdef = b_mdef + equip_mdef + arc_mdef_i
-        p_reduction = round(tot_pdef / (tot_pdef + 602) * 100, 1)
-        m_reduction = round(tot_mdef / (tot_mdef + 602) * 100, 1)
+        p_reduction = round(tot_pdef / (tot_pdef + 600) * 100, 1)
+        m_reduction = round(tot_mdef / (tot_mdef + 600) * 100, 1)
         arc_p_seg = f" + {arc_pdef_i} (铭文)" if arc_pdef_i > 0 else ""
         arc_m_seg = f" + {arc_mdef_i} (铭文)" if arc_mdef_i > 0 else ""
         pdef_extra_seg = f" + {extra_pdef} (被动转化:{extra_pdef_desc})" if extra_pdef > 0 else ""
